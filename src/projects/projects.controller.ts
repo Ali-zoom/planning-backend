@@ -1,13 +1,18 @@
 import {
+  Body,
   Controller,
   DefaultValuePipe,
   Get,
   Param,
   ParseIntPipe,
+  Post,
+  Put,
   Query,
   Search,
 } from '@nestjs/common';
 import { ProjectsService } from './projects.service.js';
+import { CreateProjectDto } from './DTO/createProject.dto.js';
+import { EditProjectDto } from './DTO/editProject.dto.js';
 
 @Controller('api/projects')
 export class ProjectsController {
@@ -30,9 +35,23 @@ export class ProjectsController {
   }
 
   //get project by id
-  @Get("project/:id")
-  getProjectByID(@Param("id",ParseIntPipe)id:number){
-    return this.ProjectsServices.getProjectById(id)
+  @Get('project/:id')
+  getProjectByID(@Param('id', ParseIntPipe) id: number) {
+    return this.ProjectsServices.getProjectById(id);
+  }
 
+  //add new project
+  @Post('/create-project')
+  createProject(@Body() data: CreateProjectDto) {
+    return this.ProjectsServices.createProject(data);
+  }
+
+  //edit project by id
+  @Put('/update-project/:id')
+  editProjectById(
+    @Param('id', ParseIntPipe) id: number,
+    @Body() data: EditProjectDto,
+  ) {
+    return this.ProjectsServices.editProject(id, data);
   }
 }
