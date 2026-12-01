@@ -1,4 +1,4 @@
-import { Controller, DefaultValuePipe, Get, ParseIntPipe, Query } from "@nestjs/common";
+import { Controller, DefaultValuePipe, Get, Param, ParseIntPipe, Query } from "@nestjs/common";
 import { MakawenatService } from "./makawenat.service.js";
 
 @Controller("api/makawenat")
@@ -15,5 +15,13 @@ export class MakawenatController{
     ){
         return this.makawenatService.getAllMakawenatForPagination(page,limit,search)
         
+    }
+
+    //get makawenat by id
+    @Get("makawen/:makawenId")
+    getMakawenatById(
+        @Param('makawenId', ParseIntPipe) makawenId: number,
+    ){
+        return this.makawenatService.getMakawenatById(makawenId)
     }
 }

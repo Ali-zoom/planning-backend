@@ -49,4 +49,24 @@ export class MakawenatService{
     };
   }
 
+
+  //get makawenat by id
+  async getMakawenatById(makawenId: number) {
+    const makawen = await this.prisma.makwenat_tab.findUnique({
+      where: {
+        mukwenID: makawenId,
+      },
+      include: {
+        motabaa_fanya: true,
+        motabaa_Maly: true,
+        motabaa_Qanwn: true,
+        projects: true,
+      },
+    });
+    return {
+      makawen: makawen,
+    };
+  }
+
+
 }
