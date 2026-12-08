@@ -1,5 +1,6 @@
-import { Controller, DefaultValuePipe, Get, Param, ParseIntPipe, Query } from "@nestjs/common";
+import { Body, Controller, DefaultValuePipe, Get, Param, ParseIntPipe, Put, Query } from "@nestjs/common";
 import { MakawenatService } from "./makawenat.service.js";
+import { EditMakawen } from "./DTO/editMakawen.dto.js";
 
 @Controller("api/makawenat")
 export class MakawenatController{
@@ -24,4 +25,13 @@ export class MakawenatController{
     ){
         return this.makawenatService.getMakawenatById(makawenId)
     }
-}
+
+      //edit makawen by id
+      @Put('/update-makawen/:id')
+      editMakawenById(
+        @Param('id', ParseIntPipe) id: number,
+        @Body() data: EditMakawen,
+      ) {
+        return this.makawenatService.editMakawenByID(id, data);
+      }
+    }
